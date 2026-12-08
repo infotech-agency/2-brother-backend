@@ -1,0 +1,88 @@
+[
+  {
+    "name": "Single Burner Cooking Range",
+    "itemCode": "SS-H101",
+    "category": "fabrication",
+    "description": "Stainless steel cooking range with a removable drip tray.",
+    "dimensions": "600 x 600 x 850 + 100 mm",
+    "material": "AISI 304 stainless steel",
+    "power": "70,000 BTU/hr",
+    "specifications": [{"key":"Burner","value":"G-9"},{"key":"Gas consumption","value":"0.9 kg/hr"},{"key":"Fuel","value":"LPG or PNG"}],
+    "price": 0
+  },
+  {
+    "name": "Single Burner Cooking Range",
+    "itemCode": "SS-H102",
+    "category": "fabrication",
+    "description": "Single burner range with a heavy duty cast iron top.",
+    "dimensions": "750 x 750 x 850 + 100 mm",
+    "material": "AISI 304 stainless steel",
+    "power": "70,000 BTU/hr",
+    "specifications": [{"key":"Burner","value":"G-10"},{"key":"Gas consumption","value":"1.6 kg/hr"}],
+    "price": 0
+  },
+  {
+    "name": "Two Burner Cooking Range",
+    "itemCode": "SS-H201-A",
+    "category": "fabrication",
+    "description": "Two burner range with individual controls and a removable drip tray.",
+    "dimensions": "1200 x 600 x 850 + 100 mm",
+    "material": "AISI 304 stainless steel",
+    "power": "40,000 BTU/hr",
+    "specifications": [{"key":"Burner","value":"G-9"},{"key":"Fuel","value":"LPG or PNG"}],
+    "price": 0
+  },
+  {
+    "name": "Three Burner Cooking Range",
+    "itemCode": "SS-H301-A",
+    "category": "fabrication",
+    "description": "Three burner range with a heavy duty cast iron top.",
+    "dimensions": "1800 x 600 x 850 + 100 mm",
+    "material": "AISI 304 stainless steel",
+    "power": "40,000 BTU/hr",
+    "specifications": [{"key":"Burner","value":"G-9"},{"key":"Fuel","value":"LPG or PNG"}],
+    "price": 0
+  },
+  {
+    "name": "Stainless Steel Work Counter",
+    "itemCode": "SS-149-A",
+    "category": "fabrication",
+    "description": "Work counter with three-sided covering and two under shelves.",
+    "dimensions": "900 x 600 x 850 + 100 mm",
+    "material": "Stainless steel",
+    "specifications": [{"key":"Under shelves","value":"2"}],
+    "price": 0
+  },
+  {
+    "name": "Stainless Steel Dining Table with Folding Stools",
+    "itemCode": "SS-150-A",
+    "category": "fabrication",
+    "description": "Commercial stainless steel dining table with four folding stools.",
+    "dimensions": "1200 x 800 x 750 mm",
+    "material": "Stainless steel",
+    "capacity": "4 stools",
+    "specifications": [],
+    "price": 0
+  },
+  {
+    "name": "Single Burner with One Tank and Blower",
+    "itemCode": "ICWR-01+01",
+    "category": "cooking-equipment",
+    "description": "Single burner cooking equipment with one tank and a blower.",
+    "dimensions": "950 x 900 x 800 mm",
+    "power": "280 W blower",
+    "specifications": [{"key":"Burner inner size","value":"350 mm"},{"key":"Electricals","value":"220 V / 50 Hz"}],
+    "price": 0
+  },
+  {
+    "name": "CENTO 1 Coffee Machine",
+    "itemCode": "CENTO 1",
+    "category": "coffee-machines",
+    "description": "Coffee machine with a four-litre boiler, available in black and white.",
+    "dimensions": "410 x 497 x 515 mm",
+    "capacity": "4 L boiler",
+    "power": "2.0 kW",
+    "specifications": [{"key":"Electricals","value":"220–240 V / 50 Hz / single phase"},{"key":"Weight","value":"32 kg"}],
+    "price": 0
+  }
+]

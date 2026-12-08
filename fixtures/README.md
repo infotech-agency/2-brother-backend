@@ -1,0 +1,1 @@
+For the upload example in api.http, add five local JPG files named one.jpg through five.jpg. For the webhook example, save the captured Razorpay Test Mode event as webhook.json and sign the exact file bytes. Keep fixture data and test secrets out of version control.

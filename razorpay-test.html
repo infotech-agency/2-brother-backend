@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cooktech Test Checkout</title>
+  </head>
+  <body>
+    <button id="pay">Pay ₹12,000 in Test Mode</button>
+    <pre id="result"></pre>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+      document.getElementById("pay").onclick = () => {
+        const checkout = new Razorpay({
+          key: "rzp_test_U6NlS0cPEcJTQt",
+          order_id: "order_U6gSO68SeI8SsF",
+          amount: 1200000,
+          currency: "INR",
+          name: "Cooktech Test Checkout",
+          handler(response) {
+            document.getElementById("result").textContent = JSON.stringify(
+              response,
+              null,
+              2,
+            );
+          },
+        });
+
+        checkout.open();
+      };
+    </script>
+  </body>
+</html>

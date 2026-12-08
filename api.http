@@ -1,0 +1,304 @@
+@baseUrl = http://localhost:4000
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYwNDE5NzYsImV4cCI6MTc5NjY0Njc3Niwic3ViIjoiNmIwZDZjYzg4MWY1NzU5M2E0MDIxNmM2In0.nQrn1EOSn027Q12wpvjw4-XEoP3KRpwRSthivRiKF8c
+@userToken = PASTE_USER_JWT
+@guestId = 9fc37667-4cbc-4cca-9233-c75bf49e78c1
+@productId = 6b0e66761b12a50bd56c3560
+@categoryId = 6b0d6d2baae77450a0a730b2
+@orderId = 6b0e693d1b12a50bd56c3590
+@googleIdToken = PASTE_GOOGLE_ID_TOKEN
+@adminEmail = admin@example.com
+@adminPassword = admin@1234567890
+@customerEmail = buyer@example.com
+# @razorpayOrderId = order_U6gSO68SeI8SsF
+# @razorpayPaymentId = pay_REPLACE
+# @razorpaySignature = REPLACE_CHECKOUT_SIGNATURE
+
+@razorpayOrderId = order_U6gSO68SeI8SsF
+@razorpayPaymentId = pay_U7983yAyqwseF8
+@razorpaySignature = d5790eeabc0479aad903b5cba003215801e691879aae154121f2bad0b554b737
+@webhookSignature = REPLACE_RAW_BODY_SIGNATURE
+@oldPublicId = cooktech/products/REPLACE
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Admin login
+POST {{baseUrl}}/api/auth/admin/login
+Content-Type: application/json
+
+{"email":"{{adminEmail}}","password":"{{adminPassword}}"}
+
+### Google login
+POST {{baseUrl}}/api/auth/google
+Content-Type: application/json
+
+{"idToken":"{{googleIdToken}}"}
+
+### Customer profile
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{userToken}}
+
+### List categories
+GET {{baseUrl}}/api/categories
+
+### Read category
+GET {{baseUrl}}/api/categories/{{categoryId}}
+
+### Create category (optional multipart image field is image)
+POST {{baseUrl}}/api/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"name":"Demo Category","description":"Category for API testing","isActive":true}
+
+### Update category
+PUT {{baseUrl}}/api/categories/{{categoryId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"description":"Updated category description"}
+
+### Delete an empty category
+DELETE {{baseUrl}}/api/categories/{{categoryId}}
+Authorization: Bearer {{adminToken}}
+
+### List products
+GET {{baseUrl}}/api/products?search=burner&category=fabrication&minPrice=0&maxPrice=200000&page=1&limit=10&sort=price_asc
+
+### Read product by id or slug
+GET {{baseUrl}}/api/products/{{productId}}
+
+### Create product with five images
+# Create five local JPG fixtures under ./fixtures before sending this request.
+# Zero is a placeholder. Keep inactive until the real price and stock are entered.
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=CooktechBoundary
+
+--CooktechBoundary
+Content-Disposition: form-data; name="name"
+
+Demo Product
+--CooktechBoundary
+Content-Disposition: form-data; name="itemCode"
+
+DEMO-001
+--CooktechBoundary
+Content-Disposition: form-data; name="category"
+
+{{categoryId}}
+--CooktechBoundary
+Content-Disposition: form-data; name="description"
+
+Product for integration testing
+--CooktechBoundary
+Content-Disposition: form-data; name="price"
+
+0
+--CooktechBoundary
+Content-Disposition: form-data; name="stock"
+
+0
+--CooktechBoundary
+Content-Disposition: form-data; name="isActive"
+
+false
+--CooktechBoundary
+Content-Disposition: form-data; name="specifications"
+
+[{"key":"Finish","value":"Stainless steel"}]
+--CooktechBoundary
+Content-Disposition: form-data; name="images"; filename="one.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/one.jpg
+--CooktechBoundary
+Content-Disposition: form-data; name="images"; filename="two.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/two.jpg
+--CooktechBoundary
+Content-Disposition: form-data; name="images"; filename="three.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/three.jpg
+--CooktechBoundary
+Content-Disposition: form-data; name="images"; filename="four.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/four.jpg
+--CooktechBoundary
+Content-Disposition: form-data; name="images"; filename="five.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/five.jpg
+--CooktechBoundary--
+
+### Update product, replace one image and its specs
+PUT {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=CooktechBoundary
+
+--CooktechBoundary
+Content-Disposition: form-data; name="removeImages"
+
+["{{oldPublicId}}"]
+--CooktechBoundary
+Content-Disposition: form-data; name="specifications"
+
+[{"key":"Finish","value":"Brushed stainless steel"}]
+--CooktechBoundary
+Content-Disposition: form-data; name="images"; filename="one.jpg"
+Content-Type: image/jpeg
+
+< ./fixtures/one.jpg
+--CooktechBoundary--
+
+### Delete product and its images
+DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+
+### Guest cart
+GET {{baseUrl}}/api/cart
+x-guest-id: {{guestId}}
+
+### Guest add
+POST {{baseUrl}}/api/cart/add
+x-guest-id: {{guestId}}
+Content-Type: application/json
+
+{"productId":"{{productId}}","qty":1}
+
+### Guest update
+PUT {{baseUrl}}/api/cart/update
+x-guest-id: {{guestId}}
+Content-Type: application/json
+
+{"productId":"{{productId}}","qty":2}
+
+### Guest remove
+DELETE {{baseUrl}}/api/cart/remove/{{productId}}
+x-guest-id: {{guestId}}
+
+### Guest clear
+DELETE {{baseUrl}}/api/cart/clear
+x-guest-id: {{guestId}}
+
+### Customer cart
+GET {{baseUrl}}/api/cart
+Authorization: Bearer {{userToken}}
+
+### Customer add
+POST {{baseUrl}}/api/cart/add
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{"productId":"{{productId}}","qty":1}
+
+### Merge guest cart after Google sign-in
+POST {{baseUrl}}/api/cart/merge
+Authorization: Bearer {{userToken}}
+x-guest-id: {{guestId}}
+
+### Guest checkout, self-pickup, no address or guest header needed with explicit items
+POST {{baseUrl}}/api/orders/checkout
+Content-Type: application/json
+
+{
+  "fulfillmentMethod": "pickup",
+  "customer": {"name":"Test Buyer","email":"buyer@example.com","phone":"+919876543210"},
+  "items": [{"productId":"{{productId}}","qty":1}]
+}
+
+### Guest delivery checkout from cart
+POST {{baseUrl}}/api/orders/checkout
+x-guest-id: {{guestId}}
+Content-Type: application/json
+
+{
+  "fulfillmentMethod": "delivery",
+  "customer": {
+    "name":"Test Buyer","email":"{{customerEmail}}","phone":"+919876543210",
+    "address":{"line1":"Test Address","city":"New Delhi","state":"Delhi","pincode":"110041"}
+  }
+}
+
+### Registered checkout using the customer cart
+POST {{baseUrl}}/api/orders/checkout
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{"fulfillmentMethod":"pickup","customer":{"name":"Test Buyer","email":"{{customerEmail}}","phone":"+919876543210"}}
+
+### Verify a captured test payment
+POST {{baseUrl}}/api/payments/verify
+Content-Type: application/json
+
+{
+  "razorpay_order_id":"{{razorpayOrderId}}",
+  "razorpay_payment_id":"{{razorpayPaymentId}}",
+  "razorpay_signature":"{{razorpaySignature}}"
+}
+
+### Signed webhook example
+# Copy a test-mode payment event to ./fixtures/webhook.json.
+# Sign those exact bytes with scripts/generateTestWebhook.js and set @webhookSignature.
+POST {{baseUrl}}/api/payments/webhook
+Content-Type: application/json
+X-Razorpay-Signature: {{webhookSignature}}
+
+< ./fixtures/webhook.json
+
+### Admin categories
+GET {{baseUrl}}/api/admin/categories
+Authorization: Bearer {{adminToken}}
+
+### Admin products, includes inactive
+GET {{baseUrl}}/api/admin/products?page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+### Admin paid orders
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{adminToken}}
+
+### Admin filters
+GET {{baseUrl}}/api/admin/orders?paymentStatus=all&fulfillmentMethod=pickup&orderStatus=placed&from=2026-01-01&to=2026-12-31&search=CT&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+### Admin order detail
+GET {{baseUrl}}/api/admin/orders/{{orderId}}
+Authorization: Bearer {{adminToken}}
+
+### Admin delivery status
+PUT {{baseUrl}}/api/admin/orders/{{orderId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"orderStatus":"shipped","courierName":"Local delivery","trackingNumber":"REPLACE"}
+
+### Admin pickup status
+PUT {{baseUrl}}/api/admin/orders/{{orderId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"orderStatus":"picked_up"}
+
+### Summary
+GET {{baseUrl}}/api/admin/stats/summary
+Authorization: Bearer {{adminToken}}
+
+### Sales chart
+GET {{baseUrl}}/api/admin/stats/sales?range=30d
+Authorization: Bearer {{adminToken}}
+
+### Top products
+GET {{baseUrl}}/api/admin/stats/top-products
+Authorization: Bearer {{adminToken}}
+
+### Customer list
+GET {{baseUrl}}/api/admin/customers?search=buyer&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+### Customer history
+GET {{baseUrl}}/api/admin/customers/{{customerEmail}}/orders
+Authorization: Bearer {{adminToken}}
