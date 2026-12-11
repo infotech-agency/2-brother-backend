@@ -22,7 +22,7 @@ app.use(helmet());
 //   }
 // }));
 
-const allowedOrigins = ["https://2brotherkitchensolution.com","https://www.2brotherkitchensolution.com/","https://eloquent-mediumblue-eagle-03.hostingersite.com", "https://cultural-mediumvioletred-swan-20.hostingersite.com", "http://localhost:5173", "http://127.0.0.1:5173"];
+const allowedOrigins = ["https://2brotherkitchensolution.com","https://www.2brotherkitchensolution.com","https://two-brothers-dash.vercel.app","https://eloquent-mediumblue-eagle-03.hostingersite.com", "https://cultural-mediumvioletred-swan-20.hostingersite.com", "http://localhost:5173", "http://127.0.0.1:5173"];
 
 app.use(
   cors({

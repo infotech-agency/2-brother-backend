@@ -1,4 +1,5 @@
-@baseUrl = http://localhost:4000
+@baseUrl = https://cultural-gold-tarsier-21.hostingersite.com
+# http://localhost:4000
 @adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTYwNDE5NzYsImV4cCI6MTc5NjY0Njc3Niwic3ViIjoiNmIwZDZjYzg4MWY1NzU5M2E0MDIxNmM2In0.nQrn1EOSn027Q12wpvjw4-XEoP3KRpwRSthivRiKF8c
 @userToken = PASTE_USER_JWT
 @guestId = 9fc37667-4cbc-4cca-9233-c75bf49e78c1
