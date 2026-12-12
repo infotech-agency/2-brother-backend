@@ -22,23 +22,51 @@ app.use(helmet());
 //   }
 // }));
 
-const allowedOrigins = ["https://2brotherkitchensolution.com","https://www.2brotherkitchensolution.com","https://two-brothers-dash.vercel.app","https://eloquent-mediumblue-eagle-03.hostingersite.com", "https://cultural-mediumvioletred-swan-20.hostingersite.com", "http://localhost:5173", "http://127.0.0.1:5173"];
+const allowedOrigins = ["https://2brotherkitchensolution.com","https://www.2brotherkitchensolution.com","https://two-brothers-dash.vercel.app","https://eloquent-mediumblue-eagle-03.hostingersite.com", "https://cultural-mediumvioletred-swan-20.hostingersite.com", "http://localhost:5173", "http://127.0.0.1:5173","http://localhost:3000",];
 
+
+app.use((req, res, next) => {
+  console.log("REQUEST:", req.method, req.originalUrl);
+  console.log("ORIGIN:", req.headers.origin);
+  console.log("GUEST ID:", req.headers["x-guest-id"]);
+  next();
+});
+
+// app.use(
+//   cors({
+//     origin: function (origin, callback) {
+//       if (!origin || allowedOrigins.includes(origin)) {
+//         return callback(null, true);
+//       }
+
+//       return callback(new Error("Origin not allowed"));
+//     },
+//     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+//     allowedHeaders: ["Content-Type", "Authorization"],
+//     credentials: true,
+//   }),
+// );
 app.use(
   cors({
-    origin: function (origin, callback) {
+    origin(origin, callback) {
+      console.log("CORS CHECK:", origin);
+
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
+      console.log("BLOCKED ORIGIN:", origin);
       return callback(new Error("Origin not allowed"));
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "X-Guest-ID",
+    ],
     credentials: true,
-  }),
+  })
 );
-
 app.use(morgan(":method :status :response-time ms"));
 app.post("/api/payments/webhook", payments.webhook);
 app.use(
