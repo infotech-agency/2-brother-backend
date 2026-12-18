@@ -34,6 +34,7 @@ const schema = new Schema(
     },
     items: [item],
     subtotal: Number,
+    gstAmount: Number,
     shippingCharge: Number,
     totalAmount: Number,
     fulfillmentMethod: {

@@ -7,7 +7,7 @@
 @categoryId = 6b0d6d2baae77450a0a730b2
 @orderId = 6b0e693d1b12a50bd56c3590
 @googleIdToken = PASTE_GOOGLE_ID_TOKEN
-@adminEmail = admin@example.com
+@adminEmail = admin@2brotherkitchensolution.com
 @adminPassword = admin@1234567890
 @customerEmail = buyer@example.com
 # @razorpayOrderId = order_U6gSO68SeI8SsF
